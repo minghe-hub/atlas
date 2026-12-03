@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas AI Workspace</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/overrides.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">✦</div><div><strong>Atlas</strong><span>AI Workspace</span></div></div>
+        <button class="new-chat" id="newChat">＋ 新建会话</button>
+        <div class="side-label">最近会话</div>
+        <div class="conversation-list" id="conversationList"></div>
+        <div class="sidebar-footer"><div class="status-dot"></div><span>Demo runtime ready</span><span class="version">v0.1</span></div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar"><div><span class="crumb">WORKSPACE / </span><span id="conversationTitle">欢迎使用 Atlas</span></div><div class="top-actions"><span class="secure">● 本地持久化</span><button class="icon-button" title="设置">⚙</button></div></header>
+        <section class="chat-layout">
+          <div class="chat-column">
+            <div class="hero" id="hero">
+              <div class="hero-kicker">AI FINANCIAL RESEARCH</div>
+              <h1>把公开资料变成<br /><span>可验证的经营看板。</span></h1>
+              <p>输入公司财报需求或商品购买需求，Atlas 会整理指标、排行、图表和来源。</p>
+              <div class="suggestions"><button data-prompt="根据我上传的 A 股年度报告生成经营看板">根据已上传年报生成看板 <span>↗</span></button><button data-prompt="预算 5000 元以内，帮我搜索适合办公的笔记本并按性价比排行">预算商品比价 <span>↗</span></button><button data-prompt="统计 12.6、9.8、18.2、24.5 这组数据的平均值和中位数">执行一组数据统计 <span>↗</span></button></div>
+            </div>
+            <div class="messages" id="messages"></div>
+            <form class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="例如：根据贵州茅台（600519）2024 年公开资料生成经营看板"></textarea><div class="composer-bottom"><div class="composer-tools"><button type="button" id="uploadDocument" title="上传资料">＋</button><input id="documentFile" type="file" accept=".txt,.md,.json,.html,.pdf" hidden /><span>财报知识库已连接 · 可上传 PDF / JSON / 文本</span></div><button class="send-button" type="submit">发送 <span>↗</span></button></div></form>
+          </div>
+
+          <aside class="inspector">
+            <div class="inspector-head"><div><span class="eyebrow">LIVE WORKSPACE</span><h2>Agent 执行台</h2></div><span class="live-pill"><i></i> READY</span></div>
+            <div class="run-empty" id="runEmpty"><div class="empty-icon">✦</div><strong>等待你的下一个想法</strong><p>Agent 会在这里展示规划、工具调用和生成结果。</p></div>
+            <div id="runPanel" class="hidden"><div class="run-meta"><span id="runStatus">RUNNING</span><span id="runTrace"></span></div><div class="timeline" id="timeline"></div><div class="artifact-card hidden" id="artifactCard"><div class="artifact-card-head"><span class="artifact-icon">▦</span><div><strong id="artifactTitle">Generated artifact</strong><span>HTML · Live preview</span></div><button id="openArtifact" type="button">打开预览 ↗</button></div><iframe id="artifactFrame" sandbox="allow-scripts"></iframe></div></div>
+            <div class="capabilities"><div class="side-label">已连接能力</div><div class="capability"><span class="cap-icon purple">⌕</span><div><strong>A 股财报研究</strong><small>本地事实 + 可替换 WebSearch</small></div><span class="ok">●</span></div><div class="capability"><span class="cap-icon green">▤</span><div><strong>京东 / 淘宝商品比价</strong><small>并行搜索 · 确定性评分 · 可切换 Mock</small></div><span class="ok">●</span></div><div class="capability"><span class="cap-icon blue">▦</span><div><strong>Table + Chart Artifact</strong><small>指标表格、排行和分部饼图</small></div><span class="ok">●</span></div></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

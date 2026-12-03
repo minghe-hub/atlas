@@ -1,0 +1,20 @@
+{
+  "name": "atlas-ai-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A zero-dependency Mini Atoms / AI Workspace demo for interview presentation.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "gateway": "node marketplace-gateway.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/smoke.test.js && node tests/product-harness.test.js && node tests/gateway.test.js",
+    "test:product": "node tests/product-harness.test.js"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.6.205"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
